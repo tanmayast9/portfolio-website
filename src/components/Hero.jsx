@@ -14,7 +14,20 @@ export default function Hero() {
         <HeroVisual />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-7xl items-center px-6 md:px-10">
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 h-full w-[78%] opacity-30 sm:w-[65%] md:w-[52%] md:opacity-70"
+        aria-hidden="true"
+      >
+        <img
+          src="/images/hero-portrait.png"
+          alt=""
+          className="h-full w-full object-cover object-[64%_center]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-transparent to-charcoal/25" />
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center px-6 md:px-10">
         {/* Text */}
         <div className="flex flex-col justify-center">
           <Reveal>
