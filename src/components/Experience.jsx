@@ -7,7 +7,7 @@ export default function ExperienceSection() {
     <section id="experience" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <Reveal>
-          <SectionLabel index="02" title="Experience & Leadership" />
+          <SectionLabel index="04" title="LEADERSHIP & EXPERIENCE" />
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -33,6 +33,9 @@ export default function ExperienceSection() {
                   <h3 className="font-display text-2xl font-semibold text-offwhite transition-colors group-hover:text-accent md:text-3xl">
                     {item.title}
                   </h3>
+                  {item.organization && (
+                    <p className="label mt-3 text-muted">{item.organization}</p>
+                  )}
                 </div>
 
                 {/* What I learned */}

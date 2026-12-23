@@ -12,7 +12,7 @@ export default function Work() {
     <section id="work" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <Reveal>
-          <SectionLabel index="03" title="Selected Work" />
+          <SectionLabel index="02" title="SELECTED WORK" />
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -73,6 +73,7 @@ export default function Work() {
                 <h3 className="mt-4 font-display text-3xl font-bold text-offwhite md:text-4xl">
                   {active.title}
                 </h3>
+                <p className="mt-3 text-sm text-muted">{active.type}</p>
 
                 <img
                   src={active.thumbnail}
@@ -81,9 +82,40 @@ export default function Work() {
                   className="mt-6 aspect-[16/9] w-full border border-[var(--color-line)] object-cover"
                 />
 
-                <p className="mt-6 text-lg leading-relaxed text-muted">
-                  {active.description}
-                </p>
+                <div className="mt-8 grid gap-8 md:grid-cols-2">
+                  <div>
+                    <p className="label mb-3 text-accent">Overview</p>
+                    <p className="leading-relaxed text-muted">{active.overview}</p>
+                  </div>
+                  <div>
+                    <p className="label mb-3 text-accent">Problem</p>
+                    <p className="leading-relaxed text-muted">{active.problem}</p>
+                  </div>
+                  <div>
+                    <p className="label mb-3 text-accent">Solution</p>
+                    <p className="leading-relaxed text-muted">{active.solution}</p>
+                  </div>
+                  <div>
+                    <p className="label mb-3 text-accent">My Contribution</p>
+                    <p className="leading-relaxed text-muted">{active.contribution}</p>
+                  </div>
+                </div>
+
+                {active.features && (
+                  <div className="mt-8">
+                    <p className="label mb-3 text-accent">Key Features</p>
+                    <ul className="grid gap-2 text-muted md:grid-cols-2">
+                      {active.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="border-l border-[var(--color-line)] pl-4"
+                        >
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <div className="mt-8">
                   <p className="label mb-3">Technologies</p>
@@ -97,6 +129,11 @@ export default function Work() {
                       </li>
                     ))}
                   </ul>
+                </div>
+
+                <div className="mt-8">
+                  <p className="label mb-3 text-accent">What I Learned</p>
+                  <p className="leading-relaxed text-muted">{active.learned}</p>
                 </div>
 
                 <div className="mt-10 flex flex-wrap gap-4">

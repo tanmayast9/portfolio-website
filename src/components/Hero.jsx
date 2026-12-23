@@ -40,12 +40,25 @@ export default function Hero() {
           </Reveal>
 
           <Reveal delay={0.4}>
+            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Areas of interest">
+              {["Product", "Technology", "AI/ML", "Design"].map((label) => (
+                <li
+                  key={label}
+                  className="label border border-[var(--color-line)] px-3 py-1.5 text-offwhite/70"
+                >
+                  {label}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+
+          <Reveal delay={0.5}>
             <div className="mt-10 flex flex-wrap gap-4">
               <a
                 href="#work"
                 className="inline-flex items-center gap-2 border border-offwhite/20 bg-offwhite px-6 py-3 text-sm font-medium tracking-wide text-charcoal transition-colors hover:bg-accent hover:text-offwhite"
               >
-                View My Work
+                Explore My Work
                 <span aria-hidden="true">→</span>
               </a>
               <a

@@ -7,7 +7,7 @@ export default function About() {
     <section id="about" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <Reveal>
-          <SectionLabel index="01" title="About" />
+          <SectionLabel index="01" title="ABOUT" />
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -16,24 +16,35 @@ export default function About() {
           </h2>
         </Reveal>
 
-        <Reveal delay={0.2}>
-          <p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted">
-            {about.text}
-          </p>
-        </Reveal>
+        <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-16">
+          <Reveal delay={0.2}>
+            <div>
+              <p className="label mb-5 text-accent">My Journey</p>
+              <p className="text-lg leading-relaxed text-muted">
+                {about.journey}
+              </p>
+            </div>
+          </Reveal>
 
-        <Reveal delay={0.3}>
-          <ul className="mt-10 flex flex-wrap gap-3" aria-label="Focus areas">
-            {about.labels.map((label) => (
-              <li
-                key={label}
-                className="label border border-[var(--color-line)] px-4 py-2 text-offwhite/70 transition-colors hover:border-accent hover:text-accent"
-              >
-                {label}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+          <Reveal delay={0.3}>
+            <div>
+              <p className="label mb-5 text-accent">What Drives Me</p>
+              <p className="text-lg leading-relaxed text-muted">
+                {about.drives}
+              </p>
+              <ul className="mt-8 flex flex-wrap gap-3" aria-label="Focus areas">
+                {about.labels.map((label) => (
+                  <li
+                    key={label}
+                    className="label border border-[var(--color-line)] px-4 py-2 text-offwhite/70 transition-colors hover:border-accent hover:text-accent"
+                  >
+                    {label}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

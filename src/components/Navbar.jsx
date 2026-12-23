@@ -9,6 +9,25 @@ import { navLinks } from "../data/content";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+
+  const moreLinks = [
+    { label: "UI/UX Designs", href: "#uiux" },
+    { label: "Gallery", href: "#gallery" },
+    { label: "Currently Exploring", href: "#exploring" },
+    { label: "Skills", href: "#skills" },
+  ];
+  const mobileLinks = [
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Work", href: "#work" },
+    { label: "UI/UX Designs", href: "#uiux" },
+    { label: "Experience", href: "#experience" },
+    { label: "Gallery", href: "#gallery" },
+    { label: "Currently Exploring", href: "#exploring" },
+    { label: "Skills", href: "#skills" },
+    { label: "Contact", href: "#contact" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -16,7 +35,21 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleNavClick = () => setMenuOpen(false);
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMoreOpen(false);
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const handleNavClick = () => {
+    setMenuOpen(false);
+    setMoreOpen(false);
+  };
 
   return (
     <header
@@ -37,7 +70,7 @@ export default function Navbar() {
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
+          {navLinks.slice(0, 4).map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
@@ -47,6 +80,48 @@ export default function Navbar() {
               </a>
             </li>
           ))}
+          <li className="relative">
+            <button
+              type="button"
+              aria-expanded={moreOpen}
+              aria-controls="desktop-more-menu"
+              onClick={() => setMoreOpen((current) => !current)}
+              className="label text-[0.65rem] text-muted transition-colors hover:text-offwhite"
+            >
+              More
+            </button>
+            <AnimatePresence>
+              {moreOpen && (
+                <motion.ul
+                  id="desktop-more-menu"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  className="absolute right-0 top-8 w-52 border border-[var(--color-line)] bg-charcoal p-2"
+                >
+                  {moreLinks.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        onClick={() => setMoreOpen(false)}
+                        className="block px-3 py-2.5 text-sm text-muted transition-colors hover:text-accent"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </motion.ul>
+              )}
+            </AnimatePresence>
+          </li>
+          <li>
+            <a
+              href="#contact"
+              className="label text-[0.65rem] text-muted transition-colors hover:text-offwhite"
+            >
+              Contact
+            </a>
+          </li>
         </ul>
 
         {/* Mobile menu button */}
@@ -81,7 +156,7 @@ export default function Navbar() {
             className="overflow-hidden border-t border-[var(--color-line)] bg-charcoal md:hidden"
           >
             <ul className="flex flex-col gap-1 px-6 py-4">
-              {navLinks.map((link) => (
+              {mobileLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}

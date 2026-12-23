@@ -3,9 +3,11 @@ import { skills } from "../data/content";
 import Reveal from "./Reveal";
 import SectionLabel from "./SectionLabel";
 
-const programmingAndData = [
+const skillCategories = [
   { label: "Programming", items: skills.programming },
+  { label: "Backend Development", items: skills.backend },
   { label: "Data & AI", items: skills.dataAndAI },
+  { label: "Tools", items: skills.tools },
 ];
 
 function SkillList({ label, items }) {
@@ -37,7 +39,7 @@ export default function Skills() {
     <section id="skills" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <Reveal>
-          <SectionLabel index="04" title="Skills" />
+          <SectionLabel index="07" title="SKILLS & TOOLS" />
         </Reveal>
 
         <Reveal delay={0.1}>
@@ -46,20 +48,14 @@ export default function Skills() {
           </h2>
         </Reveal>
 
-        <div className="mt-16 space-y-16">
-          {/* Programming + Data & AI in one row */}
+        <div className="mt-16">
           <div className="grid gap-16 md:grid-cols-2">
-            {programmingAndData.map((category, catIndex) => (
+            {skillCategories.map((category, catIndex) => (
               <Reveal key={category.label} delay={catIndex * 0.08}>
                 <SkillList label={category.label} items={category.items} />
               </Reveal>
             ))}
           </div>
-
-          {/* Tools on its own row */}
-          <Reveal delay={0.16}>
-            <SkillList label="Tools" items={skills.tools} />
-          </Reveal>
         </div>
       </div>
     </section>

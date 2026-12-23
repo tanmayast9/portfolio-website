@@ -7,7 +7,7 @@ export default function Contact() {
     <section id="contact" className="py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-6 md:px-10">
         <Reveal>
-          <SectionLabel index="06" title="Contact" />
+          <SectionLabel index="09" title="CONTACT" />
         </Reveal>
 
         <Reveal delay={0.1}>
