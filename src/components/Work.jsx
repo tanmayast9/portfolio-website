@@ -4,6 +4,32 @@ import { projects } from "../data/content";
 import Reveal from "./Reveal";
 import SectionLabel from "./SectionLabel";
 
+function ProjectPreview({ project }) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="mt-6 aspect-[16/9] overflow-hidden border border-[var(--color-line)]">
+      {failed ? (
+        <div
+          role="img"
+          aria-label={`${project.title} preview unavailable`}
+          className="flex h-full items-center justify-center bg-white/[0.02] px-6 text-center text-sm text-muted"
+        >
+          Preview unavailable
+        </div>
+      ) : (
+        <img
+          src={project.thumbnail}
+          alt={project.thumbnailAlt}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="h-full w-full object-cover"
+        />
+      )}
+    </div>
+  );
+}
+
 export default function Work() {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = projects[activeIndex];
@@ -49,9 +75,11 @@ export default function Work() {
                     >
                       {project.title}
                     </span>
-                    <span className="label ml-auto hidden text-muted sm:inline">
-                      {project.year}
-                    </span>
+                    {project.year && (
+                      <span className="label ml-auto hidden text-muted sm:inline">
+                        {project.year}
+                      </span>
+                    )}
                   </button>
                 </li>
               ))}
@@ -69,18 +97,13 @@ export default function Work() {
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="border border-[var(--color-line)] p-8 md:p-12"
               >
-                <p className="label text-accent">{active.year}</p>
+                {active.year && <p className="label text-accent">{active.year}</p>}
                 <h3 className="mt-4 font-display text-3xl font-bold text-offwhite md:text-4xl">
                   {active.title}
                 </h3>
                 <p className="mt-3 text-sm text-muted">{active.type}</p>
 
-                <img
-                  src={active.thumbnail}
-                  alt={active.thumbnailAlt}
-                  loading="lazy"
-                  className="mt-6 aspect-[16/9] w-full border border-[var(--color-line)] object-cover"
-                />
+                <ProjectPreview key={active.number} project={active} />
 
                 <div className="mt-8 grid gap-8 md:grid-cols-2">
                   <div>
@@ -95,10 +118,14 @@ export default function Work() {
                     <p className="label mb-3 text-accent">Solution</p>
                     <p className="leading-relaxed text-muted">{active.solution}</p>
                   </div>
-                  <div>
-                    <p className="label mb-3 text-accent">My Contribution</p>
-                    <p className="leading-relaxed text-muted">{active.contribution}</p>
-                  </div>
+                  {active.contribution && (
+                    <div>
+                      <p className="label mb-3 text-accent">My Contribution</p>
+                      <p className="leading-relaxed text-muted">
+                        {active.contribution}
+                      </p>
+                    </div>
+                  )}
                 </div>
 
                 {active.features && (

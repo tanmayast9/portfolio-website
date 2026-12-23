@@ -160,6 +160,35 @@ export const projects = [
     github: "https://github.com/yashsejuro-pixel/MPLAD-S",
     live: "http://13.48.137.1:3000/",
   },
+  {
+    number: "03",
+    title: "RoamWise — Explore Bengaluru, Not Just Navigate It",
+    type: "Travel Tech / Product Development",
+    overview:
+      "A walking-discovery platform that helps people explore Bengaluru beyond point-to-point navigation by planning personalized walking journeys, discovering places along the way and creating flexible itineraries.",
+    problem:
+      "Point-to-point navigation can get people to a destination without helping them discover places or shape a walk around their interests and available time.",
+    solution:
+      "RoamWise combines personalized walking routes, nearby-place discovery and flexible itinerary planning so users can explore Bengaluru at their own pace.",
+    features: [
+      "Personalized walking route planning",
+      "Interactive map with route visualization",
+      "Discovery of nearby places along a walking route",
+      "Itineraries customizable by interests, pace and time budget",
+      "Walking route comparison",
+      "Saved trips, favourite places and completed walks",
+      "Personal walking passport to track explored places",
+    ],
+    learned:
+      "Explored how map-based route visualization, place discovery and itinerary customization can come together in a walking-focused travel experience.",
+    technologies: ["React", "JavaScript", "Vite", "Leaflet", "React Leaflet"],
+    description:
+      "A walking-discovery platform for planning personalized journeys around Bengaluru, finding interesting places along the way and building flexible itineraries.",
+    thumbnail: "/images/roamwise-preview.jpg",
+    thumbnailAlt: "RoamWise walking discovery platform preview",
+    github: "https://github.com/tanmayast9/RoamWise",
+    live: "https://roam-wise-kappa.vercel.app/",
+  },
 ];
 
 export const uiuxDesigns = [
