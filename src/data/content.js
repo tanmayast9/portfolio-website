@@ -168,7 +168,7 @@ export const uiuxDesigns = [
     tool: "Figma",
     description:
       "A jewellery storefront interface concept designed in Figma.",
-    preview: "/images/figma-design-preview.png",
+    preview: "/images/riva-uiux-preview.png",
     figma:
       "https://www.figma.com/design/n6imVPRJen6TgeC2SEV5jd/Untitled?node-id=13-48&t=6STkYyqZ3dUSIZT8-1",
   },

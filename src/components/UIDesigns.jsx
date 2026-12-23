@@ -1,29 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { uiuxDesigns } from "../data/content";
 import Reveal from "./Reveal";
 import SectionLabel from "./SectionLabel";
 
 export default function UIDesigns() {
   const [missingPreviews, setMissingPreviews] = useState({});
-
-  useEffect(() => {
-    uiuxDesigns.forEach(async (design) => {
-      try {
-        const response = await fetch(design.preview, { method: "HEAD" });
-        if (!response.ok) {
-          setMissingPreviews((current) => ({
-            ...current,
-            [design.title]: true,
-          }));
-        }
-      } catch {
-        setMissingPreviews((current) => ({
-          ...current,
-          [design.title]: true,
-        }));
-      }
-    });
-  }, []);
 
   return (
     <section id="uiux" className="py-24 md:py-32">
