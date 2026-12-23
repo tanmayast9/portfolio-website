@@ -164,10 +164,10 @@ export const projects = [
 
 export const uiuxDesigns = [
   {
-    title: "Untitled — UI/UX Exploration",
+    title: "RIVA — UI/UX Exploration",
     tool: "Figma",
     description:
-      "A Figma interface exploration for my product and interaction design practice.",
+      "A jewellery storefront interface concept designed in Figma.",
     preview: "/images/figma-design-preview.png",
     figma:
       "https://www.figma.com/design/n6imVPRJen6TgeC2SEV5jd/Untitled?node-id=13-48&t=6STkYyqZ3dUSIZT8-1",
@@ -283,9 +283,9 @@ export const exploring = [
     status: "Learning",
   },
   {
-    title: "Authentication & Web Security",
+    title: "AI Automation",
     description:
-      "Exploring authentication, password hashing, JWT, authorization, common web vulnerabilities and secure application development.",
+      "Exploring workflow automation with n8n, API integrations and AI-powered workflows to automate repetitive tasks and build practical solutions.",
     status: "Learning",
   },
   {
