@@ -74,6 +74,13 @@ export default function Work() {
                   {active.title}
                 </h3>
 
+                <img
+                  src={active.thumbnail}
+                  alt={active.thumbnailAlt}
+                  loading="lazy"
+                  className="mt-6 aspect-[16/9] w-full border border-[var(--color-line)] object-cover"
+                />
+
                 <p className="mt-6 text-lg leading-relaxed text-muted">
                   {active.description}
                 </p>
@@ -92,7 +99,6 @@ export default function Work() {
                   </ul>
                 </div>
 
-                {/* EDIT: Replace github and live links in content.js */}
                 <div className="mt-10 flex flex-wrap gap-4">
                   <a
                     href={active.github}
@@ -100,7 +106,7 @@ export default function Work() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 border border-offwhite/20 px-5 py-2.5 text-sm text-offwhite transition-colors hover:border-accent hover:text-accent"
                   >
-                    GitHub
+                    View Source Code
                     <span aria-hidden="true">↗</span>
                   </a>
                   <a

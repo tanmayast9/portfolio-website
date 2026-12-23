@@ -84,45 +84,55 @@ export const experience = [
 export const projects = [
   {
     number: "01",
-    title: "Student Performance Data Analysis",
-    year: "2025",
-    technologies: ["Python", "Pandas", "NumPy", "Matplotlib"],
+    title: "Tiger & Goat – Aadu Puli Aattam",
+    year: "2026",
+    technologies: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "Vite"],
     description:
-      "An exploratory data analysis project that studies student performance patterns and presents insights through clear visualizations.",
-    // EDIT: Replace with your real project links
-    github: "https://github.com/tanmayast9/student-performance-analysis",
-    live: "https://example.com/student-performance-demo",
+      "A digital recreation of the traditional Indian strategy game where goats work together to trap tigers and tigers hunt to capture goats. Independently conceptualized and developed with AI assistance using Google AI Studio.",
+    thumbnail: "/images/tiger-goat-preview.jpg",
+    thumbnailAlt:
+      "Traditional Aadu Puli Aattam board with tiger and goat game pieces",
+    github: "https://github.com/tanmayast9/goat-tiger",
+    live: "https://goat-tiger.vercel.app/",
   },
   {
     number: "02",
-    title: "Ladies PG Hubballi — Business Website",
+    title: "MPLAD-S – AI-Powered Public Project Monitoring & Risk Assessment System",
     year: "2026",
-    technologies: ["HTML", "CSS", "React", "Vercel"],
+    technologies: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite",
+      "Node.js",
+      "Express",
+    ],
     description:
-      "A responsive business website built for a ladies PG accommodation in Hubballi, designed to share information clearly and help visitors connect with ease.",
-    github: "https://github.com/tanmayast9/ladies-pg-hubballi",
-    live: "https://ladies-pg-hubballi.vercel.app/",
-  },
-  {
-    number: "03",
-    title: "Personal Portfolio Website",
-    year: "2026",
-    technologies: ["React", "Tailwind CSS", "Framer Motion"],
-    description:
-      "A responsive personal website created to showcase my skills, projects, interests, and learning journey.",
-    github: "https://github.com/tanmayast9/portfolio-website",
-    live: "https://example.com/portfolio-demo",
+      "A collaborative monitoring platform for MPLAD-funded infrastructure projects. Its centralized dashboard surfaces progress, financial-risk and data-quality signals, while role-based access and integrated audit workflows support review of CSV and Excel data and follow-up actions.",
+    thumbnail: "/images/mplads-dashboard-preview.svg",
+    thumbnailAlt:
+      "MPLAD-S dashboard preview showing public project metrics and risk indicators",
+    github: "https://github.com/yashsejuro-pixel/MPLAD-S",
+    live: "http://13.48.137.1:3000/",
   },
 ];
 
 export const skills = {
-  programming: ["Python", "SQL", "Java", "HTML", "CSS"],
+  programming: [
+    "Python",
+    "SQL",
+    "Java",
+    "HTML",
+    "CSS",
+    "FastAPI",
+    "Flask",
+    "Django",
+  ],
   dataAndAI: [
     "Pandas",
     "NumPy",
     "Matplotlib",
     "Machine Learning",
-    "Deep Learning (Learning)",
     "Statistics",
     "Probability",
     "Data Analysis",
